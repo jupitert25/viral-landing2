@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive Preview - Watch Now</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#dc2626',
+                        secondary: '#991b1b',
+                        accent: '#ef4444',
+                        dark: '#0a0a0a',
+                        'dark-card': '#111111',
+                        'dark-border': '#1f1f1f'
+                    },
+                    fontFamily: {
+                        'display': ['Inter', 'system-ui', 'sans-serif'],
+                        'body': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .glow-red {
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.5), 0 0 40px rgba(220, 38, 38, 0.3);
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse-glow {
+            from {
+                box-shadow: 0 0 20px rgba(220, 38, 38, 0.5), 0 0 40px rgba(220, 38, 38, 0.3);
+            }
+            to {
+                box-shadow: 0 0 30px rgba(220, 38, 38, 0.8), 0 0 60px rgba(220, 38, 38, 0.5);
+            }
+        }
+        
+        .play-button {
+            transition: all 0.3s ease;
+        }
+        
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(220, 38, 38, 0.8);
+        }
+        
+        .thumbnail-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .thumbnail-overlay {
+            background: linear-gradient(45deg, rgba(0,0,0,0.3), rgba(220, 38, 38, 0.1));
+        }
+        
+        .countdown-text {
+            animation: countdown-pulse 1s ease-in-out infinite;
+        }
+        
+        @keyframes countdown-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-body bg-dark text-white overflow-x-hidden">
+    <!-- Main Container -->
+    <div class="min-h-screen grid-pattern flex flex-col items-center justify-center px-4 relative">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
+        </div>
+        
+        <!-- Content -->
+        <div class="relative z-10 max-w-4xl mx-auto text-center fade-in">
+            <!-- Headline -->
+            <div class="mb-8">
+                <div class="inline-flex items-center bg-white/5 backdrop-blur-sm rounded-full px-6 py-2 mb-6 border border-white/10">
+                    <div class="w-2 h-2 bg-primary rounded-full mr-3 animate-pulse"></div>
+                    <span class="text-sm font-medium text-white/80">EXCLUSIVE PREVIEW</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-black leading-tight mb-6 text-balance">
+                    Something
+                    <span class="block text-primary">Incredible</span>
+                    <span class="block">Is Coming</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-white/70 mb-12 max-w-2xl mx-auto text-pretty">
+                    Get ready for an experience that will change everything. 
+                    This exclusive preview is about to blow your mind.
+                </p>
+            </div>
+            
+            <!-- Video Thumbnail -->
+            <div class="thumbnail-container max-w-2xl mx-auto mb-8 relative group">
+                <img 
+                    src="/placeholder.svg?height=400&width=700" 
+                    alt="Exclusive Preview Thumbnail" 
+                    class="w-full h-auto object-cover"
+                />
+                
+                <!-- Overlay -->
+                <div class="thumbnail-overlay absolute inset-0 flex items-center justify-center">
+                    <!-- Play Button -->
+                    <button 
+                        id="playButton"
+                        class="play-button w-24 h-24 md:w-32 md:h-32 bg-primary rounded-full flex items-center justify-center glow-red cursor-pointer"
+                        onclick="startCountdown()"
+                    >
+                        <svg class="w-8 h-8 md:w-12 md:h-12 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Countdown Timer -->
+            <div id="countdownContainer" class="mb-8 hidden">
+                <p id="countdownText" class="text-2xl md:text-3xl font-bold text-primary countdown-text">
+                    Video starting in <span id="countdown">5</span> seconds...
+                </p>
+            </div>
+            
+            <!-- CTA Button -->
+            <div class="mb-12">
+                <button 
+                    id="ctaButton"
+                    class="bg-primary hover:bg-secondary text-white px-12 py-4 rounded-full text-xl font-bold transition-all transform hover:scale-105 glow-red"
+                    onclick="startCountdown()"
+                >
+                    Watch Now
+                </button>
+            </div>
+            
+            <!-- Social Proof -->
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 text-white/60">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-white">1M+</div>
+                    <div class="text-sm">Views in 24h</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-white">98%</div>
+                    <div class="text-sm">Mind Blown</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-white">🔥</div>
+                    <div class="text-sm">Trending #1</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Text -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+            <p class="text-white/40 text-sm tracking-wider uppercase">Scroll to reveal more</p>
+        </div>
+    </div>
+
+    <script>
+        let countdownActive = false;
+        
+        function startCountdown() {
+            if (countdownActive) return;
+            
+            countdownActive = true;
+            const countdownContainer = document.getElementById('countdownContainer');
+            const countdownElement = document.getElementById('countdown');
+            const playButton = document.getElementById('playButton');
+            const ctaButton = document.getElementById('ctaButton');
+            
+            // Hide buttons and show countdown
+            playButton.style.display = 'none';
+            ctaButton.style.display = 'none';
+            countdownContainer.classList.remove('hidden');
+            
+            let timeLeft = 5;
+            
+            const timer = setInterval(() => {
+                timeLeft--;
+                countdownElement.textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    // Redirect to external link (replace with your actual URL)
+                    window.location.href = 'https://example.com/your-video-link';
+                }
+            }, 1000);
+        }
+        
+        // Add some interactive effects
+        document.addEventListener('mousemove', (e) => {
+            const cursor = e.clientX / window.innerWidth;
+            const cursorY = e.clientY / window.innerHeight;
+            
+            document.querySelectorAll('.absolute').forEach((el, index) => {
+                const speed = (index + 1) * 0.02;
+                const x = (cursor - 0.5) * speed * 100;
+                const y = (cursorY - 0.5) * speed * 100;
+                el.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+        
+        // Add scroll reveal effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.grid-pattern');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+    </script>
+</body>
+</html>
